@@ -1,0 +1,5 @@
+const roles = [['Admin', 'Manages the center, creates teachers, and oversees fees and reports.', 'role-admin', '/mascot-success.png'], ['Teacher', 'Records attendance, handles exams and shares notices for their batches.', 'role-teacher', '/mascot-teacher.png'], ['Student', 'Self-registers with the center code and views attendance, fees, results and notices.', 'role-student', '/mascot-coding.png']]
+
+export default function RolesSection() {
+  return <section className="landing-section roles-section" id="roles"><div className="landing-container"><div className="section-intro centered reveal"><span className="section-label">Made for every role</span><h2>A clearer day for everyone at your center</h2><p>One system, with the right view for each person.</p></div><div className="roles-grid">{roles.map(([title, copy, className, image]) => <article className={`role-card reveal ${className}`} key={title}><img className="role-mascot" src={image} alt={`${title} mascot`} /><span className="role-tag">{title}</span><h3>{title}</h3><p>{copy}</p>{title === 'Student' && <small>Students join using a center code.</small>}</article>)}</div></div></section>
+}
