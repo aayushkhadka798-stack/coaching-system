@@ -31,7 +31,7 @@ export default function TeachersPage() {
   const [credentials, setCredentials] = useState(null)
   const [details, setDetails] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const params = useMemo(() => ({ search, page }), [search, page])
+  const params = useMemo(() => ({ search, page, page_size: 5 }), [search, page])
   const query = useTeacherList(params)
   const create = useCreateTeacher()
   const update = useUpdateTeacher()
