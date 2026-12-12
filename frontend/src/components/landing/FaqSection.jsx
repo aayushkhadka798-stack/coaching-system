@@ -1,5 +1,11 @@
-const questions = [['How do students join?', 'Students choose Register as a student and enter the unique center code shared by their coaching center administrator.'], ['Who creates teacher accounts?', 'Only a center admin creates teacher accounts. Teachers cannot create themselves through public registration.'], ['Is each center’s data separate?', 'Yes. Every user belongs to a center, and center records are scoped to that center.'], ['Do I need to install anything?', 'No. The system is web-based and works in a modern browser on a computer or phone.'], ['Can students pay fees online?', 'Yes. Students can pay an unpaid or partial fee through the eSewa Sandbox flow and view the payment status in their portal.']]
+const questions = [
+  ['Can students register themselves?', 'Yes. Student registration is available with the unique center code provided by the center administrator. Teacher accounts are created by an admin.'],
+  ['Does Tuition Hub support mobile devices?', 'Mobile support details are not specified in the project. Please check with your center about the devices and browsers they use.'],
+  ['How much does Tuition Hub cost?', 'Pricing has not been published in the project. Please contact your center administrator for current pricing information.'],
+]
 
 export default function FaqSection() {
-  return <section className="landing-section faq-section" id="faq"><div className="landing-container faq-grid"><div className="faq-visual reveal"><img src="/mascot-faq.png" alt="Mascot holding a frequently asked questions sign" /><div className="faq-speech">Have a question?</div></div><div className="faq-list reveal"><span className="section-label">Questions, answered</span><h2>Good to know before you start</h2><p className="faq-lead">Still have a question? Your center admin can help you get set up.</p>{questions.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+  return <section className="landing-section faq-section" id="faq"><div className="landing-container faq-inner"><div className="section-intro"><span className="section-label">Frequently asked questions</span><h2>Good to know before you begin</h2></div>
+    <div className="faq-list">{questions.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
+  </div></section>
 }

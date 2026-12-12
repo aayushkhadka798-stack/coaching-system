@@ -1,5 +1,17 @@
-const features = [['01', 'Student & batch management', 'Keep student profiles, batches and center records organized.'], ['02', 'Attendance', 'Record attendance quickly and understand patterns at a glance.'], ['03', 'Fee tracking', 'Keep fee records clear and follow up with confidence.'], ['04', 'Exams & results', 'Manage exam information and share results with the right people.'], ['05', 'Notices', 'Put important center updates where everyone can find them.'], ['06', 'Role-based access', 'Give admins, teachers and students their own focused workspace.'], ['07', 'Separate center data', 'Every center has its own secure data in the shared system.']]
+import { Bell, BookOpenCheck, ClipboardCheck, GraduationCap, Layers3, Wallet } from 'lucide-react'
+
+const features = [
+  ['Students', 'Keep student profiles and enrollments organized.', GraduationCap],
+  ['Batches', 'Manage courses, batches, schedules and assignments.', Layers3],
+  ['Attendance', 'Review attendance records and student summaries.', ClipboardCheck],
+  ['Fees', 'Track fee records and payment activity.', Wallet],
+  ['Exams', 'Give students a place to review exam results.', BookOpenCheck],
+  ['Notices', 'Share center updates with students in one place.', Bell],
+]
 
 export default function FeaturesSection() {
-  return <section className="landing-section features-section" id="features"><div className="landing-container"><div className="section-intro centered reveal"><span className="section-label">One calm workspace</span><h2>Everything your center needs to stay in sync</h2><p>Focused tools for the work that keeps a coaching center moving.</p></div><div className="feature-mascot-strip attendance-feature reveal"><div><span className="feature-highlight-label">Attendance, without the paperwork</span><strong>See who is present at a glance.</strong><p>Teachers can mark a batch in seconds, while admins get a clear view of attendance trends and students never miss an update.</p></div><img src="/mascot-attendance.png" alt="Mascot recording student attendance on a tablet" /></div><div className="feature-grid">{features.map(([number, title, copy]) => <article className="feature-card reveal" key={title}><span className="feature-number">{number}</span><div className="feature-mark" aria-hidden="true" /><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+  return <section className="landing-section features-section" id="features"><div className="landing-container">
+    <div className="section-intro centered"><span className="section-label">Everything in one place</span><h2>Tools for a smoother center day</h2><p>Bring the everyday details of running a learning center together.</p></div>
+    <div className="feature-grid">{features.map(([title, copy, Icon]) => <article className="feature-card" key={title}><span className="feature-icon"><Icon size={22} strokeWidth={1.8} /></span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+  </div></section>
 }
