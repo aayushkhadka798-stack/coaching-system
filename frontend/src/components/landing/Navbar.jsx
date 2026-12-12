@@ -11,6 +11,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState(() => window.localStorage.getItem('tuition-hub-theme') || 'system')
   const [themeOpen, setThemeOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
   const name = user?.first_name || user?.email?.split('@')[0]
 
   useEffect(() => {
@@ -21,6 +23,20 @@ export default function Navbar() {
     return () => media.removeEventListener?.('change', applyTheme)
   }, [theme])
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const sections = links.map(([, id]) => document.getElementById(id)).filter(Boolean)
+    if (!('IntersectionObserver' in window)) return () => window.removeEventListener('scroll', onScroll)
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActiveSection(visible.target.id)
+    }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, .2, .5] })
+    sections.forEach((section) => observer.observe(section))
+    return () => { window.removeEventListener('scroll', onScroll); observer.disconnect() }
+  }, [])
+
   const changeTheme = (nextTheme) => {
     setTheme(nextTheme)
     window.localStorage.setItem('tuition-hub-theme', nextTheme)
@@ -28,11 +44,11 @@ export default function Navbar() {
   }
   const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor
 
-  return <header className="landing-nav"><div className="landing-container nav-inner">
+  return <header className={`landing-nav${scrolled ? ' is-scrolled' : ''}`}><div className="landing-container nav-inner">
     <Link className="landing-brand" to="/" aria-label="Tuition Hub home"><img src="/tuition-hub-logo.png" alt="Tuition Hub" /></Link>
     <button className="nav-toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>
     <nav className={open ? 'nav-links is-open' : 'nav-links'} aria-label="Main navigation">
-      {links.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+      {links.map(([label, id]) => <a key={id} className={activeSection === id ? 'is-active' : ''} aria-current={activeSection === id ? 'location' : undefined} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
       <div className="nav-actions">
         <div className="theme-menu"><button className="theme-trigger" onClick={() => setThemeOpen(!themeOpen)} aria-label="Choose color theme" aria-expanded={themeOpen} aria-haspopup="menu"><ThemeIcon size={17} /><ChevronDown size={13} /></button>
           {themeOpen && <div className="theme-dropdown" role="menu"><button className={theme === 'light' ? 'active' : ''} onClick={() => changeTheme('light')} role="menuitem"><Sun size={15} />Light</button><button className={theme === 'system' ? 'active' : ''} onClick={() => changeTheme('system')} role="menuitem"><Monitor size={15} />System</button><button className={theme === 'dark' ? 'active' : ''} onClick={() => changeTheme('dark')} role="menuitem"><Moon size={15} />Dark</button></div>}
