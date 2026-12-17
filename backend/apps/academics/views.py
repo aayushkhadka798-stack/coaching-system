@@ -42,9 +42,10 @@ class BatchViewSet(CenterScopedViewSet):
 
 
 class BatchScheduleViewSet(viewsets.ModelViewSet):
-    queryset = BatchSchedule.objects.select_related("batch")
+    queryset = BatchSchedule.objects.select_related("batch", "batch__course", "batch__teacher")
     serializer_class = BatchScheduleSerializer
     permission_classes = [IsAdminOrTeacher]
+    filterset_fields = ["batch", "day_of_week"]
 
     def get_queryset(self):
         queryset = self.queryset.filter(batch__center=self.request.user.center)

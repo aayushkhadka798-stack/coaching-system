@@ -2,6 +2,8 @@ from django.urls import path
 
 from .views import (
     AdminEsewaTransactionListView,
+    AdminFeeDetailView,
+    AdminRecordPaymentView,
     EsewaFailureView,
     EsewaInitiateView,
     EsewaVerifyView,
@@ -14,6 +16,8 @@ from .views import (
 
 urlpatterns = [
     path("", FeeListView.as_view(), name="fees"),
+    path("<int:pk>/", AdminFeeDetailView.as_view(), name="fee-detail"),
+    path("<int:pk>/record-payment/", AdminRecordPaymentView.as_view(), name="fee-record-payment"),
     path("payments/", PaymentListView.as_view(), name="payments"),
     path("student/fees/", FeeListView.as_view(), name="student-fees"),
     path("student/fees/<int:pk>/", StudentFeeDetailView.as_view(), name="student-fee-detail"),

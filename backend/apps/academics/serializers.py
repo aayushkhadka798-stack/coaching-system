@@ -33,11 +33,20 @@ class BatchScheduleSerializer(serializers.ModelSerializer):
 
 class BatchSerializer(serializers.ModelSerializer):
     schedules = BatchScheduleSerializer(many=True, read_only=True)
+    course_name = serializers.CharField(source="course.name", read_only=True)
+    teacher_name = serializers.SerializerMethodField()
+    enrolled_count = serializers.SerializerMethodField()
+
+    def get_teacher_name(self, obj):
+        return obj.teacher.get_full_name().strip() or obj.teacher.email
+
+    def get_enrolled_count(self, obj):
+        return obj.enrollments.filter(status=Enrollment.Status.ACTIVE).count()
 
     class Meta:
         model = Batch
-        fields = ("id", "course", "teacher", "name", "start_date", "end_date", "capacity", "is_active", "schedules")
-        read_only_fields = ("id", "schedules")
+        fields = ("id", "course", "course_name", "teacher", "teacher_name", "name", "start_date", "end_date", "capacity", "enrolled_count", "is_active", "schedules")
+        read_only_fields = ("id", "course_name", "teacher_name", "enrolled_count", "schedules")
 
     def validate(self, attrs):
         center = self.context["request"].user.center
@@ -51,10 +60,18 @@ class BatchSerializer(serializers.ModelSerializer):
 
 
 class EnrollmentSerializer(serializers.ModelSerializer):
+    student_name = serializers.SerializerMethodField()
+    student_email = serializers.EmailField(source="student.email", read_only=True)
+    batch_name = serializers.CharField(source="batch.name", read_only=True)
+    course_name = serializers.CharField(source="batch.course.name", read_only=True)
+
+    def get_student_name(self, obj):
+        return obj.student.get_full_name().strip() or obj.student.email
+
     class Meta:
         model = Enrollment
-        fields = ("id", "student", "batch", "enrolled_on", "status")
-        read_only_fields = ("id", "enrolled_on")
+        fields = ("id", "student", "student_name", "student_email", "batch", "batch_name", "course_name", "enrolled_on", "status")
+        read_only_fields = ("id", "student_name", "student_email", "batch_name", "course_name", "enrolled_on")
 
     def validate(self, attrs):
         center = self.context["request"].user.center

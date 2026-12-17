@@ -7,6 +7,7 @@ import HowItWorks from '../../components/landing/HowItWorks'
 import RolesSection from '../../components/landing/RolesSection'
 import FaqSection from '../../components/landing/FaqSection'
 import CtaSection from '../../components/landing/CtaSection'
+import Footer from '../../components/landing/Footer'
 import '../../styles/landing.css'
 
 export default function LandingPage() {
@@ -23,5 +24,5 @@ export default function LandingPage() {
     targets.forEach((target) => observer.observe(target))
     return () => { observer.disconnect(); page.classList.remove('has-reveal') }
   }, [])
-  return <div className="landing-page" ref={pageRef}><Navbar /><main><Hero /><RoadStrip /><FeaturesSection /><HowItWorks /><RolesSection /><FaqSection /><CtaSection /></main></div>
+  return <div className="landing-page" ref={pageRef}><Navbar /><main><Hero /><RoadStrip /><FeaturesSection /><HowItWorks /><RolesSection /><FaqSection /><CtaSection /></main><Footer /></div>
 }

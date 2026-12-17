@@ -2,14 +2,17 @@ import { useState } from 'react'
 import { DashboardSidebar, DashboardTopbar, roleNavigation } from './DashboardNavigation'
 import ConfirmDialog from '../shared/ConfirmDialog'
 import { useAuth } from '../../context/AuthContext'
+import { useThemePreference } from '../../hooks/useThemePreference'
 
 export default function AdminPageShell({ activePath, title, children }) {
   const { user, logout } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [confirmLogout, setConfirmLogout] = useState(false)
+  const { preference, resolvedTheme, changeTheme } = useThemePreference()
 
-  return <div className="dashboard-shell">
-    <DashboardSidebar role="admin" user={user} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} activePath={activePath} onLogout={() => setConfirmLogout(true)} />
+  return <div data-theme={resolvedTheme} className="dashboard-shell tuition-shell admin-dashboard">
+    {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} aria-hidden="true" />}
+    <DashboardSidebar role="admin" user={user} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} activePath={activePath} onLogout={() => setConfirmLogout(true)} themePreference={preference} onChangeTheme={changeTheme} />
     <main className="dashboard-main">
       <DashboardTopbar role="admin" user={user} label={`${roleNavigation.admin.label} · ${title}`} onMenu={() => setMobileOpen(true)} onLogout={() => setConfirmLogout(true)} />
       <div className="dashboard-content">{children}</div>

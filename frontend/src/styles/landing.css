@@ -161,6 +161,24 @@
 .landing-page .landing-section, .landing-page .hero-copy, .landing-page .hero-visual { transition: opacity .55s ease, transform .55s ease; }
 .landing-page .is-revealed { opacity: 1; transform: translateY(0); }
 
+.hero-signin-hint { margin: 16px 0 0; color: var(--lp-muted); font-size: 14px; }
+.hero-signin-hint a { color: var(--lp-accent); font-weight: 700; text-decoration: none; }
+.hero-signin-hint a:hover { text-decoration: underline; }
+.hero-highlights { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid var(--lp-line); list-style: none; }
+.hero-highlights li { display: inline-flex; align-items: center; gap: 7px; color: var(--lp-muted); font-size: 13px; font-weight: 600; }
+.hero-highlights li svg { color: var(--lp-accent); flex: 0 0 auto; }
+
+.landing-footer { padding: 56px 0 30px; border-top: 1px solid var(--lp-line); background: var(--lp-bg); color: var(--lp-ink); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(150px, .7fr)); gap: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--lp-line); }
+.footer-brand .landing-brand img { width: 220px; height: 64px; }
+.footer-brand p { max-width: 370px; margin: 14px 0 0; color: var(--lp-muted); font-size: 14px; line-height: 1.65; }
+.footer-col { display: grid; align-content: start; gap: 10px; }
+.footer-col h3 { margin: 0 0 6px; color: var(--lp-ink); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.footer-col a { color: var(--lp-muted); font-size: 14px; text-decoration: none; }
+.footer-col a:hover { color: var(--lp-accent); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; color: var(--lp-muted); font-size: 13px; }
+@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+
 .role-tabs { display: flex; justify-content: center; gap: 10px; margin: 36px auto 22px; }
 .role-tab { display: inline-flex; min-width: 140px; align-items: center; justify-content: center; gap: 9px; padding: 13px 18px; border: 1px solid rgba(255,255,255,.23); border-radius: 12px; background: rgba(255,255,255,.06); color: #f7f0e5; font: inherit; font-weight: 700; cursor: pointer; }
 .role-tab:hover { background: rgba(255,255,255,.13); }

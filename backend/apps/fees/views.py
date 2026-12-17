@@ -29,9 +29,18 @@ def money(value):
 
 
 def fee_data(fee):
+    batch_name = fee.enrollment.batch.name if getattr(fee, "enrollment_id", None) and fee.enrollment.batch_id else ""
+    course_name = fee.enrollment.batch.course.name if getattr(fee, "enrollment_id", None) and fee.enrollment.batch_id else ""
     return {
         "id": fee.id,
-        "student": {"id": fee.student_id, "email": fee.student.email},
+        "enrollment": fee.enrollment_id,
+        "batch_name": batch_name,
+        "course_name": course_name,
+        "student": {
+            "id": fee.student_id,
+            "name": fee.student.get_full_name().strip() or fee.student.email,
+            "email": fee.student.email,
+        },
         "amount_due": money(fee.amount_due),
         "paid_amount": money(fee.paid_amount),
         "balance": money(fee.balance),
@@ -111,10 +120,109 @@ class FeeListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        queryset = Fee.objects.filter(center=request.user.center).select_related("student")
+        queryset = Fee.objects.filter(center=request.user.center).select_related("student", "enrollment__batch", "enrollment__batch__course").order_by("-created_at")
         if request.user.role == "student":
             queryset = queryset.filter(student=request.user)
+        elif request.user.role == "teacher":
+            return Response({"detail": "You do not have permission to view center fees."}, status=status.HTTP_403_FORBIDDEN)
         return Response([fee_data(fee) for fee in queryset])
+
+    def post(self, request):
+        if request.user.role != "admin":
+            return Response({"detail": "Only admins can create fee records."}, status=status.HTTP_403_FORBIDDEN)
+        from apps.academics.models import Enrollment
+
+        enrollment_id = request.data.get("enrollment")
+        due_date = request.data.get("due_date")
+        raw_amount = request.data.get("amount_due")
+        if not enrollment_id or not due_date or raw_amount in (None, ""):
+            return Response({"detail": "enrollment, amount_due, and due_date are required."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            enrollment = Enrollment.objects.select_related("student").get(pk=enrollment_id, center=request.user.center)
+        except Enrollment.DoesNotExist:
+            return Response({"detail": "Enrollment not found in your center."}, status=status.HTTP_404_NOT_FOUND)
+        try:
+            amount_due = Decimal(str(raw_amount)).quantize(Decimal("0.01"))
+        except (InvalidOperation, ValueError, TypeError):
+            return Response({"detail": "Invalid amount_due."}, status=status.HTTP_400_BAD_REQUEST)
+        if amount_due <= 0:
+            return Response({"detail": "amount_due must be greater than zero."}, status=status.HTTP_400_BAD_REQUEST)
+        fee = Fee.objects.create(
+            center=request.user.center,
+            student=enrollment.student,
+            enrollment=enrollment,
+            amount_due=amount_due,
+            due_date=due_date,
+        )
+        return Response(fee_data(fee), status=status.HTTP_201_CREATED)
+
+
+class AdminFeeDetailView(APIView):
+    permission_classes = [IsAdmin]
+
+    def patch(self, request, pk):
+        try:
+            fee = Fee.objects.get(pk=pk, center=request.user.center)
+        except Fee.DoesNotExist:
+            return Response({"detail": "Fee not found."}, status=status.HTTP_404_NOT_FOUND)
+        if "amount_due" in request.data:
+            try:
+                amount_due = Decimal(str(request.data["amount_due"])).quantize(Decimal("0.01"))
+            except (InvalidOperation, ValueError, TypeError):
+                return Response({"detail": "Invalid amount_due."}, status=status.HTTP_400_BAD_REQUEST)
+            if amount_due < fee.paid_amount:
+                return Response({"detail": "amount_due cannot be less than already paid amount."}, status=status.HTTP_400_BAD_REQUEST)
+            fee.amount_due = amount_due
+        if "due_date" in request.data:
+            fee.due_date = request.data["due_date"]
+        fee.save()
+        fee.refresh_status()
+        return Response(fee_data(fee))
+
+    def delete(self, request, pk):
+        try:
+            fee = Fee.objects.get(pk=pk, center=request.user.center)
+        except Fee.DoesNotExist:
+            return Response({"detail": "Fee not found."}, status=status.HTTP_404_NOT_FOUND)
+        if fee.payments.exists():
+            return Response({"detail": "Cannot delete a fee that already has payments."}, status=status.HTTP_409_CONFLICT)
+        fee.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class AdminRecordPaymentView(APIView):
+    permission_classes = [IsAdmin]
+
+    def post(self, request, pk):
+        try:
+            fee = Fee.objects.get(pk=pk, center=request.user.center)
+        except Fee.DoesNotExist:
+            return Response({"detail": "Fee not found."}, status=status.HTTP_404_NOT_FOUND)
+        method = request.data.get("method", Payment.Method.CASH)
+        if method not in {Payment.Method.CASH, Payment.Method.BANK}:
+            return Response({"detail": "Manual payment method must be cash or bank."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            amount = Decimal(str(request.data.get("amount", fee.balance))).quantize(Decimal("0.01"))
+        except (InvalidOperation, ValueError, TypeError):
+            return Response({"detail": "Invalid payment amount."}, status=status.HTTP_400_BAD_REQUEST)
+        if amount <= 0 or amount > fee.balance:
+            return Response({"detail": "Payment amount must be greater than zero and no more than the outstanding balance."}, status=status.HTTP_400_BAD_REQUEST)
+        reference = str(request.data.get("transaction_reference", "")).strip()
+        with transaction.atomic():
+            locked_fee = Fee.objects.select_for_update().get(pk=fee.pk)
+            if amount > locked_fee.balance:
+                return Response({"detail": "The fee balance has changed."}, status=status.HTTP_409_CONFLICT)
+            payment = Payment.objects.create(
+                fee=locked_fee,
+                amount=amount,
+                status=Payment.Status.CONFIRMED,
+                method=method,
+                transaction_reference=reference,
+                gateway_reference=reference,
+                received_by=request.user,
+            )
+            locked_fee.refresh_status()
+        return Response({"fee": fee_data(locked_fee), "payment": payment_data(payment)}, status=status.HTTP_201_CREATED)
 
 
 class StudentFeeDetailView(APIView):

@@ -2,16 +2,16 @@ export function Button({ variant = 'default', className = '', ...props }) {
   return <button className={`ui-button ui-button-${variant} ${className}`} {...props} />
 }
 
-export function Input(props) {
-  return <input className="ui-input" {...props} />
+export function Input({ className = '', ...props }) {
+  return <input className={`ui-input ${className}`} {...props} />
 }
 
-export function Card({ className = '', children }) {
-  return <section className={`ui-card ${className}`}>{children}</section>
+export function Card({ className = '', children, ...props }) {
+  return <section className={`ui-card ${className}`} {...props}>{children}</section>
 }
 
-export function Badge({ children }) {
-  return <span className="ui-badge">{children}</span>
+export function Badge({ className = '', children }) {
+  return <span className={`ui-badge ${className}`}>{children}</span>
 }
 
 export function Icon({ name, size = 18 }) {
@@ -33,6 +33,9 @@ export function Icon({ name, size = 18 }) {
     more: <><circle cx="5" cy="12" r="1" fill="currentColor" /><circle cx="12" cy="12" r="1" fill="currentColor" /><circle cx="19" cy="12" r="1" fill="currentColor" /></>,
     eye: <><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" /><circle cx="12" cy="12" r="2.5" /></>,
     eyeOff: <><path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.5 0 10 6 10 6a17.8 17.8 0 0 1-3.1 3.8M6.7 6.7C3.6 8.5 2 12 2 12s3.5 6 10 6a10.7 10.7 0 0 0 3.4-.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></>,
+    clipboard: <><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></>,
+    award: <><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></>,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   }
   return <svg className="ui-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }

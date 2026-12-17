@@ -304,3 +304,258 @@ input:focus { border-color: #3457d5; box-shadow: 0 0 0 3px #3457d520; }
 @media (max-width: 900px) { .student-card-grid, .student-timetable { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .student-card-grid, .student-timetable { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .timetable-layout { grid-template-columns: 1fr; }.faq-visual { position: static; }.esewa-button img { width: 50px; } }
+
+/* Unified TuitionHub dashboard shell for Admin, Teacher & Student workspaces */
+.tuition-shell {
+  --admin-bg: #FFFAF1;
+  --admin-card: #fffdf9;
+  --admin-soft: #FFEFD9;
+  --admin-border: #EBDCC3;
+  --admin-ink: #1B2443;
+  --admin-muted: #59627a;
+  --admin-accent: #C2560C;
+  --admin-button: #B45309;
+  min-height: 100vh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
+  font-family: 'Source Sans 3', Arial, sans-serif;
+}
+.tuition-shell[data-theme='dark'] {
+  --admin-bg: #121827;
+  --admin-card: #1c2538;
+  --admin-soft: #263147;
+  --admin-border: #334057;
+  --admin-ink: #f7f0e5;
+  --admin-muted: #bcc5d6;
+  --admin-accent: #f2a064;
+  --admin-button: #d8792d;
+}
+.tuition-shell, .tuition-shell * { box-sizing: border-box; }
+.tuition-shell .dashboard-sidebar {
+  position: sticky;
+  top: 0;
+  width: 264px;
+  height: 100vh;
+  flex: 0 0 264px;
+  padding: 22px 16px 16px;
+  border-right: 1px solid var(--admin-border);
+  background: var(--admin-card);
+  overflow-y: auto;
+}
+.tuition-shell .brand { padding: 0 6px 20px; }
+.tuition-shell .brand-link { display: flex; align-items: center; gap: 11px; color: var(--admin-ink); text-decoration: none; min-width: 0; }
+.tuition-shell .brand-link div { display: grid; min-width: 0; }
+.tuition-shell .brand-link strong { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: var(--admin-ink); line-height: 1.1; }
+.tuition-shell .brand-link small { color: var(--admin-muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tuition-shell .brand-mark { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; background: var(--admin-accent); color: #fff; font-size: 20px; }
+.tuition-shell .side-label { display: block; margin: 0 10px 8px; color: var(--admin-muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.tuition-shell .dashboard-sidebar nav { display: grid; gap: 4px; }
+.tuition-shell .dashboard-sidebar nav a {
+  display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 9px 12px;
+  border-radius: 11px; color: var(--admin-muted); font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background-color .16s ease, color .16s ease;
+}
+.tuition-shell .dashboard-sidebar nav a:hover,
+.tuition-shell .dashboard-sidebar nav a.selected { background: var(--admin-soft); color: var(--admin-ink); }
+.tuition-shell .dashboard-sidebar nav a.selected { font-weight: 700; }
+.tuition-shell[data-theme='dark'] .dashboard-sidebar nav a:hover,
+.tuition-shell[data-theme='dark'] .dashboard-sidebar nav a.selected { background: #493326; color: #f7f0e5; }
+
+.sidebar-bottom { margin-top: auto; padding-top: 14px; display: grid; gap: 10px; }
+.sidebar-theme-switch {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;
+  border: 1px solid var(--admin-border); border-radius: 11px; background: var(--admin-bg);
+}
+.sidebar-theme-switch button {
+  display: grid; place-items: center; height: 30px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--admin-muted); cursor: pointer;
+}
+.sidebar-theme-switch button.active { background: var(--admin-card); color: var(--admin-accent); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.tuition-shell .sidebar-footer { margin-top: 0; padding: 12px 6px 2px; border-top: 1px solid var(--admin-border); }
+.tuition-shell .mini-avatar { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .sidebar-footer strong { color: var(--admin-ink); }
+.tuition-shell .sidebar-footer span, .tuition-shell .sidebar-footer button { color: var(--admin-muted); }
+
+.tuition-shell .dashboard-main { min-width: 0; flex: 1; background: var(--admin-bg); }
+.tuition-shell .dashboard-topbar {
+  position: sticky; top: 0; z-index: 15; height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(18px, 3.5vw, 44px); border-bottom: 1px solid var(--admin-border);
+  background: color-mix(in srgb, var(--admin-card) 92%, transparent); backdrop-filter: blur(12px);
+}
+.tuition-shell .breadcrumbs { display: flex; align-items: center; gap: 10px; color: var(--admin-muted); font-size: 13px; }
+.tuition-shell .breadcrumbs strong { color: var(--admin-ink); }
+.tuition-shell .top-actions { display: flex; align-items: center; gap: 12px; }
+.top-icon-link { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--admin-border); border-radius: 9px; color: var(--admin-muted); text-decoration: none; }
+.top-icon-link:hover { color: var(--admin-accent); border-color: var(--admin-accent); }
+.tuition-shell .top-user-link { color: var(--admin-ink); }
+.tuition-shell .top-user-avatar { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .dashboard-content { max-width: 1460px; padding: 28px clamp(18px, 3.5vw, 44px) 52px; }
+
+.tuition-shell .ui-card,
+.tuition-shell .data-table-shell,
+.tuition-shell .payment-summary-card,
+.tuition-shell .dialog-card {
+  width: auto; border: 1px solid var(--admin-border); border-radius: 18px;
+  background: var(--admin-card); color: var(--admin-ink); box-shadow: 0 6px 20px rgba(42, 35, 24, .05);
+}
+.tuition-shell .ui-button { background: var(--admin-button); color: #fff; border-radius: 10px; }
+.tuition-shell .ui-button:hover { opacity: .94; }
+.tuition-shell .ui-button-outline { background: var(--admin-card); color: var(--admin-ink); border: 1px solid var(--admin-border); }
+.tuition-shell .ui-button-danger { background: #c62828; color: #fff; }
+.tuition-shell .ui-input,
+.tuition-shell input:not([type="checkbox"]):not([type="radio"]),
+.tuition-shell select,
+.tuition-shell textarea {
+  border: 1px solid var(--admin-border); border-radius: 10px; background: var(--admin-bg); color: var(--admin-ink);
+}
+.tuition-shell .eyebrow { color: var(--admin-accent); }
+.tuition-shell h1, .tuition-shell h2, .tuition-shell h3 { color: var(--admin-ink); }
+.tuition-shell .page-header h1, .tuition-shell .profile-header h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: clamp(26px, 3vw, 34px); }
+.tuition-shell .muted { color: var(--admin-muted); }
+.tuition-shell .ui-badge { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .data-table th { color: var(--admin-muted); border-color: var(--admin-border); }
+.tuition-shell .data-table td { border-color: var(--admin-border); color: var(--admin-ink); }
+.tuition-shell .table-search { border-color: var(--admin-border); background: var(--admin-bg); color: var(--admin-muted); }
+.tuition-shell .table-search input { border: 0; background: transparent; }
+.tuition-shell .table-pagination button { background: var(--admin-bg); border-color: var(--admin-border); color: var(--admin-ink); }
+.tuition-shell .payment-ledger-head { background: var(--admin-bg); color: var(--admin-muted); }
+.tuition-shell .payment-ledger-row { border-color: var(--admin-border); color: var(--admin-ink); }
+.tuition-shell .payment-toolbar { border-color: var(--admin-border); }
+.tuition-shell .payment-tabs button { color: var(--admin-muted); }
+.tuition-shell .payment-tabs button.active { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .payment-avatar { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .payment-summary-card span, .tuition-shell .payment-summary-card small { color: var(--admin-muted); }
+.tuition-shell .payment-summary-card strong { color: var(--admin-ink); }
+.tuition-shell .timetable-slot { border-left-color: var(--admin-accent); background: var(--admin-soft); border-radius: 0 10px 10px 0; }
+.tuition-shell .timetable-slot span { color: var(--admin-muted); }
+.tuition-shell .student-list-row { border-color: var(--admin-border); }
+.tuition-shell .student-list-row small { color: var(--admin-muted); }
+.tuition-shell .calendar-caption { color: var(--admin-ink); }
+.tuition-shell .calendar-caption button { background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .calendar-weekdays { color: var(--admin-muted); }
+.tuition-shell .calendar-grid button { color: var(--admin-ink); }
+.tuition-shell .calendar-grid button:hover { background: var(--admin-soft); }
+.tuition-shell .calendar-grid button.selected { background: var(--admin-accent); color: #fff; }
+.tuition-shell .progress-track { background: var(--admin-soft); }
+.tuition-shell .progress-track span { background: #27936a; }
+
+.tuition-shell .admin-welcome {
+  display: flex; min-height: 156px; align-items: center; justify-content: space-between; gap: 20px;
+  margin: 0 0 22px; padding: 26px 30px; border: 1px solid var(--admin-border); border-radius: 20px;
+  background: var(--admin-soft); color: var(--admin-ink);
+}
+.tuition-shell[data-theme='dark'] .admin-welcome { background: #222d42; }
+.tuition-shell .admin-welcome h1 { margin: 8px 0 8px; font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 500; }
+.welcome-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.welcome-meta-row p { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--admin-muted); font-size: 15px; }
+.center-code-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px;
+  border: 1px solid var(--admin-border); border-radius: 999px; background: var(--admin-card);
+  color: var(--admin-ink); font-size: 12px; cursor: pointer;
+}
+.center-code-pill:hover { border-color: var(--admin-accent); }
+
+.tuition-shell .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 22px; }
+.tuition-shell .metric-card {
+  min-height: 138px; display: grid; grid-template-columns: 1fr auto; align-content: space-between; gap: 10px;
+  padding: 18px; border: 1px solid var(--admin-border); border-radius: 18px; background: var(--admin-card);
+  color: var(--admin-ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease;
+}
+.tuition-shell .metric-card:hover { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(42, 35, 24, .09); }
+.tuition-shell .metric-card .metric-icon { grid-column: 1 / -1; width: 40px; height: 40px; border-radius: 11px; background: var(--admin-soft); color: var(--admin-accent); }
+.tuition-shell .metric-copy p { margin: 0 0 4px; color: var(--admin-muted); font-size: 13px; }
+.tuition-shell .metric-copy strong { color: var(--admin-ink); font-size: 26px; font-weight: 600; }
+.tuition-shell .metric-card-link { grid-column: 2; align-self: end; color: var(--admin-accent); }
+
+.dashboard-schedule-list { display: grid; gap: 10px; }
+.notice-mini-row { text-decoration: none; color: inherit; }
+.notice-mini-row:hover { opacity: .85; }
+.unread-dot { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--admin-soft); color: var(--admin-accent); font-style: normal; font-size: 10px; }
+.text-link { color: var(--admin-accent); font-size: 13px; font-weight: 700; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+.teacher-batch-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.teacher-mini-batch { padding: 18px; }
+.teacher-mini-batch h3 { margin: 10px 0 6px; font-size: 18px; }
+.mini-batch-links { display: flex; gap: 14px; margin-top: 14px; }
+.mini-batch-links a { color: var(--admin-accent); font-size: 13px; font-weight: 700; text-decoration: none; }
+.mini-batch-links a:hover { text-decoration: underline; }
+
+.student-att-summary { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 8px; }
+.att-breakdown-list { display: grid; gap: 8px; flex: 1; min-width: 170px; }
+.att-breakdown-list div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--admin-border); font-size: 13px; }
+.att-breakdown-list span { color: var(--admin-muted); }
+
+.portal-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.batch-detail-card { padding: 22px; display: grid; gap: 8px; align-content: start; }
+.batch-detail-card h2 { margin: 4px 0 2px; font-size: 20px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; }
+.batch-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.batch-schedule-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.schedule-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px; background: var(--admin-soft); color: var(--admin-ink); font-size: 12px; font-weight: 600; }
+.batch-card-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.batch-card-actions .ui-button { text-decoration: none; }
+
+.roster-list { display: grid; gap: 10px; max-height: 360px; overflow-y: auto; margin: 14px 0; }
+.roster-row { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--admin-border); border-radius: 12px; }
+.roster-row > div { flex: 1; min-width: 0; }
+.roster-row strong { display: block; font-size: 14px; }
+.roster-row small { color: var(--admin-muted); font-size: 12px; }
+
+.attendance-controls-card { padding: 18px; margin-bottom: 18px; }
+.attendance-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.attendance-filters label { min-width: 200px; flex: 1; }
+.attendance-pills-summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 6px; }
+.late-pill { background: #fff4d8; color: #9a6a00; }
+.attendance-sheet-card { padding: 12px 20px; }
+.attendance-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--admin-border); }
+.attendance-row:last-child { border-bottom: 0; }
+.attendance-toggle-group { display: flex; gap: 6px; }
+.att-pill {
+  padding: 7px 13px; border: 1px solid var(--admin-border); border-radius: 999px;
+  background: var(--admin-bg); color: var(--admin-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.att-pill.present.selected { background: #dcfce7; border-color: #15803d; color: #15803d; }
+.att-pill.late.selected { background: #fef3c7; border-color: #b45309; color: #92400e; }
+.att-pill.absent.selected { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; }
+
+.grading-list { display: grid; gap: 10px; max-height: 380px; overflow-y: auto; margin: 14px 0; }
+.grading-row { display: grid; grid-template-columns: 1.4fr 110px 95px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--admin-border); }
+.grade-preview { text-align: right; font-weight: 700; font-size: 13px; color: var(--admin-accent); }
+.results-row { grid-template-columns: 1.6fr 1fr .8fr auto; }
+.grade-badge { display: inline-grid; place-items: center; min-width: 38px; padding: 4px 10px; border-radius: 999px; background: var(--admin-soft); color: var(--admin-accent); font-weight: 800; font-size: 12px; }
+
+.notices-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.notice-manage-card { padding: 20px; display: grid; gap: 10px; align-content: space-between; }
+.notice-manage-card h2 { margin: 0; font-size: 19px; }
+.notice-manage-card p { margin: 0; color: var(--admin-muted); white-space: pre-wrap; line-height: 1.55; }
+.notice-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--admin-border); }
+.icon-ghost-btn { border: 0; background: transparent; color: var(--admin-muted); cursor: pointer; padding: 4px; }
+.icon-ghost-btn:hover { color: #b91c1c; }
+
+.schedule-slot-list { display: grid; gap: 8px; margin-top: 12px; max-height: 210px; overflow-y: auto; }
+.schedule-slot-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--admin-border); border-radius: 10px; background: var(--admin-bg); }
+.schedule-slot-item strong { display: block; font-size: 13px; }
+.schedule-slot-item small { color: var(--admin-muted); font-size: 12px; }
+.schedule-slot-item button { border: 0; background: transparent; color: var(--admin-muted); cursor: pointer; }
+.schedule-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+.sidebar-backdrop { display: none; }
+@media (max-width: 1000px) {
+  .tuition-shell .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tuition-shell .admin-overview-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 25; background: rgba(18, 24, 39, .45); }
+  .tuition-shell .dashboard-sidebar { position: fixed; z-index: 30; top: 0; left: 0; height: 100dvh; transform: translateX(-100%); transition: transform .2s ease; }
+  .tuition-shell .dashboard-sidebar.open { transform: translateX(0); }
+  .tuition-shell .sidebar-close { display: block; }
+  .tuition-shell .dashboard-topbar { position: sticky; top: 0; left: 0; width: 100%; height: 60px; padding: 0 16px; }
+  .tuition-shell .breadcrumbs, .tuition-shell .top-actions { display: flex; }
+  .tuition-shell .mobile-menu { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--admin-border); border-radius: 10px; background: var(--admin-card); color: var(--admin-accent); }
+  .tuition-shell .dashboard-content { padding: 22px 16px 36px; }
+  .tuition-shell .admin-welcome { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .grading-row { grid-template-columns: 1fr; }
+}
